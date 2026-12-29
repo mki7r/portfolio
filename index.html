@@ -9,10 +9,15 @@
       content="Explore Mohammed Alsharef’s work in computer vision, genomic surveillance, seasonal forecasting and software engineering."
     />
     <meta name="theme-color" content="#faf3e6" />
+    <script>
+      try {
+        if (localStorage.getItem('theme') === 'night') document.documentElement.classList.add('night');
+      } catch {}
+    </script>
     <link rel="icon" href="assets/mark.svg" />
     <link rel="preload" href="assets/fraunces.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="style.css?v=2" />
-    <script src="script.js?v=2" defer></script>
+    <link rel="stylesheet" href="style.css?v=3" />
+    <script src="script.js?v=3" defer></script>
   </head>
   <body>
     <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -42,6 +47,16 @@
         <a class="mobile" href="#contact" data-ar="تواصل معي">Contact</a>
       </nav>
       <div class="actions">
+        <button id="theme" aria-label="Dark mode" aria-pressed="false">
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z" />
+            <path d="M17 3v5m-2.5-2.5h5" />
+          </svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5" />
+            <path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.3 2.3m11.4 11.4L20 20M4 20l2.3-2.3M17.7 6.3 20 4" />
+          </svg>
+        </button>
         <button id="language">
           <svg><use href="#world" /></svg><span data-ar="English" lang="ar">العربية</span>
         </button>
@@ -59,6 +74,10 @@
           <img class="active" fetchpriority="high" src="assets/asir.webp" alt="" />
           <img fetchpriority="low" src="assets/dunes.webp" alt="" />
           <img fetchpriority="low" src="assets/sea.webp" alt="" />
+          <img class="nocturne active" src="assets/asir-night.webp" alt="" />
+          <img class="nocturne" fetchpriority="low" src="assets/dunes-night.webp" alt="" />
+          <img class="nocturne" fetchpriority="low" src="assets/sea-night.webp" alt="" />
+          <canvas id="stars"></canvas>
         </div>
         <canvas aria-hidden="true" id="flock"></canvas>
         <div class="intro">

@@ -824,3 +824,106 @@ footer a:hover {
     }
   }
 }
+
+/* Keep the landscape positions identical through the day/night dissolve. */
+#theme {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+#theme svg {
+  width: 21px;
+  height: 21px;
+}
+#theme:hover {
+  color: var(--red);
+}
+#theme .sun,
+.night #theme .moon {
+  display: none;
+}
+.night #theme .sun {
+  display: block;
+}
+@media (min-width: 801px) and (max-width: 1200px) {
+  .actions {
+    gap: 12px;
+  }
+  nav {
+    inset-inline-start: 43%;
+    gap: 2.6vw;
+  }
+}
+@media (max-width: 420px) {
+  .actions {
+    gap: 13px;
+  }
+  #theme {
+    width: 38px;
+    height: 38px;
+  }
+}
+body,
+#hero,
+.brand img {
+  transition:
+    background-color 0.65s,
+    color 0.45s,
+    filter 0.5s;
+}
+.landscape img.nocturne.active,
+.night .landscape img.active:not(.nocturne) {
+  opacity: 0;
+}
+.night .landscape img.nocturne.active {
+  opacity: 1;
+}
+.landscape .nocturne {
+  filter: none;
+}
+#stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.night #stars {
+  opacity: 1;
+}
+:root.night {
+  color-scheme: dark;
+  --ink: #f7f2e6;
+  --paper: #091829;
+  --red: #ffc478;
+  --rule: #d6eaff36;
+}
+.night #hero {
+  background-color: #031225;
+}
+.night header:is(.stuck, .open) {
+  background: #091829fa;
+}
+.night .brand img {
+  filter: brightness(0) invert(96%) sepia(10%);
+}
+.night :is(nav a, #language, .scroll, li a):hover,
+.night :is(summary small, .copy strong),
+.night summary:after {
+  color: var(--red);
+}
+.night :is(.primary, .pill:hover, .talk:hover, dialog button) {
+  color: var(--paper);
+}
+.night :is(.primary, dialog button):hover {
+  background: var(--red);
+  border-color: var(--red);
+}
+.night footer {
+  background: #030d19;
+  color: var(--ink);
+}

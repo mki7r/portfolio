@@ -14,9 +14,9 @@ let scene = 0;
 let arabic = false;
 
 function showScene(step) {
-  scene = (scene + step + images.length) % images.length;
+  scene = (scene + step + landscapes.length) % landscapes.length;
   if (step) releaseBirds(hero.clientWidth * (arabic ? 0.32 : 0.68), hero.clientHeight * 0.68);
-  images.forEach((img, i) => img.classList.toggle('active', scene === i));
+  images.forEach((img, i) => img.classList.toggle('active', scene === i % landscapes.length));
   $('#scene').textContent = landscapes[scene][arabic ? 1 : 0];
 }
 $('#prev').onclick = () => showScene(-1);
@@ -87,6 +87,7 @@ const translations = document.querySelectorAll('[data-ar]');
 translations.forEach((el) => (el.dataset.en = el.textContent));
 const labels = [
   [menu, 'القائمة'],
+  [$('#theme'), 'الوضع الليلي'],
   [$('#prev'), 'المشهد السابق'],
   [$('#next'), 'المشهد التالي'],
   ...Array.from(document.querySelectorAll('dialog button'), (button) => [button, 'إغلاق']),
@@ -142,7 +143,7 @@ function releaseBirds(x, y) {
     const t = (now - start) / 1000;
     ctx.clearRect(0, 0, width, height);
     if (reduce.matches || t >= 5 || hero.getBoundingClientRect().bottom < 0) return;
-    ctx.fillStyle = '#14273a';
+    ctx.fillStyle = document.documentElement.classList.contains('night') ? '#daeaff' : '#14273a';
     ctx.globalAlpha = Math.min(0.9, t * 2, 5 - t);
     for (const bird of birds) {
       const { phase, offset, size, speed } = bird;
@@ -173,3 +174,94 @@ hero.addEventListener('click', (event) => {
   if (event.target.closest('a, button') || window.getSelection().toString()) return;
   releaseBirds(event.clientX, event.clientY - hero.getBoundingClientRect().top);
 });
+
+const theme = $('#theme');
+const sky = $('#stars');
+const skyContext = sky.getContext('2d');
+let visible = false;
+let frame;
+let lastPaint = 0;
+let stars = [];
+let skyWidth, skyHeight, imageWidth, imageTop, imageLeft;
+
+function sizeSky() {
+  skyWidth = sky.clientWidth;
+  skyHeight = sky.clientHeight;
+  const scale = Math.min(devicePixelRatio, 2);
+  sky.width = skyWidth * scale;
+  sky.height = skyHeight * scale;
+  skyContext.setTransform(scale, 0, 0, scale, 0, 0);
+  // Positions are local to the mirrored landscape, even in Arabic.
+  imageWidth = images[0].offsetWidth;
+  imageTop = images[0].offsetTop;
+  imageLeft = images[0].offsetLeft;
+  stars = Array.from({ length: Math.min(480, Math.ceil((skyWidth * skyHeight) / 3000)) }, () => ({
+    x: Math.random() * skyWidth,
+    y: Math.random() * skyHeight,
+    radius: 0.45 + Math.random() ** 3 * 1.15,
+    phase: Math.random() * Math.PI * 2,
+  }));
+  updateSky();
+}
+
+function drawSky(now) {
+  if (!reduce.matches) frame = requestAnimationFrame(drawSky);
+  if (now - lastPaint < 33) return;
+  lastPaint = now;
+  const time = reduce.matches ? 0 : now / 1000;
+  const c = skyContext;
+  c.clearRect(0, 0, skyWidth, skyHeight);
+  c.fillStyle = '#e6f4ff';
+  for (const star of stars) {
+    const { radius, y, phase } = star;
+    const x = (star.x + time * radius * 4) % skyWidth;
+    // Fade before the ridge and around the bright lunar disc.
+    const u = (x - imageLeft) / imageWidth;
+    const v = (y - imageTop) / imageWidth;
+    const horizon = 0.41 - 0.13 * u - 0.19 * Math.max(0, u - 0.45);
+    const moon = Math.hypot(u - 0.714, v - 0.18);
+    const fade = Math.min(1, (horizon - v) * 16, (moon - 0.115) * 30);
+    if (fade <= 0) continue;
+    const light = 0.58 + 0.38 * Math.sin(time * (1 + radius) + phase);
+    c.globalAlpha = light * fade;
+    c.beginPath();
+    c.arc(x, y, radius, 0, Math.PI * 2);
+    c.fill();
+    if (radius > 1.5) {
+      c.globalAlpha *= 0.6;
+      c.fillRect(x - 4, y - 0.4, 8, 0.8);
+      c.fillRect(x - 0.4, y - 4, 0.8, 8);
+    }
+  }
+}
+
+function updateSky() {
+  cancelAnimationFrame(frame);
+  if (!visible || document.hidden || !document.documentElement.classList.contains('night')) return;
+  lastPaint = -Infinity;
+  drawSky(performance.now());
+}
+
+function applyTheme(night) {
+  document.documentElement.classList.toggle('night', night);
+  theme.setAttribute('aria-pressed', String(night));
+  $('meta[name="theme-color"]').content = night ? '#031225' : '#faf3e6';
+  updateSky();
+}
+theme.onclick = () => {
+  const night = !document.documentElement.classList.contains('night');
+  applyTheme(night);
+  try {
+    localStorage.setItem('theme', night ? 'night' : 'day');
+  } catch {}
+};
+applyTheme(document.documentElement.classList.contains('night'));
+const resizeSky = new ResizeObserver(sizeSky);
+resizeSky.observe(hero);
+resizeSky.observe(images[0]);
+new IntersectionObserver(([entry]) => {
+  visible = entry.isIntersecting;
+  updateSky();
+}).observe(hero);
+reduce.addEventListener('change', updateSky);
+document.addEventListener('visibilitychange', updateSky);
