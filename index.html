@@ -1,464 +1,309 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" dir="ltr">
-
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mohammed Alsharef | Portfolio</title>
-  <meta name="description"
-    content="Mohammed Alsharef – Software Engineer & AI specialist. Portfolio showcasing projects in AI, Computer Vision, and Data Systems." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Tajawal:wght@300;400;500;700;800&display=swap"
-    rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
-</head>
-
-<body>
-
-  <!-- ──────────────────────── NAVBAR ──────────────────────── -->
-  <nav class="navbar" id="navbar">
-    <div class="nav-inner">
-      <span class="nav-logo">M<span class="accent">.</span>A</span>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#hero" data-en="Home" data-ar="الرئيسية">Home</a></li>
-        <li><a href="#about" data-en="About" data-ar="عني">About</a></li>
-        <li><a href="#experience" data-en="Experience" data-ar="الخبرة">Experience</a></li>
-        <li><a href="#projects" data-en="Projects" data-ar="المشاريع">Projects</a></li>
-        <li><a href="#certifications" data-en="Certifications" data-ar="الشهادات">Certifications</a></li>
-        <li><a href="#skills" data-en="Skills" data-ar="المهارات">Skills</a></li>
-        <li><a href="#contact" data-en="Contact" data-ar="تواصل">Contact</a></li>
-      </ul>
-      <button class="lang-btn" id="langBtn" onclick="toggleLang()" aria-label="Toggle Language">
-        <span class="lang-icon">🌐</span>
-        <span id="langLabel">عربي</span>
-      </button>
-      <button class="hamburger" id="hamburger" aria-label="Menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- ──────────────────────── HERO ──────────────────────── -->
-  <section class="hero" id="hero">
-    <div class="particles" id="particles"></div>
-    <div class="hero-content">
-      <h1 class="hero-name">Mohammed <span class="gradient-text">Alsharef</span></h1>
-      <p class="hero-title" id="typedTitle"></p>
-      <p class="hero-summary"
-        data-en="Computer Science graduate specializing in AI and software engineering, with a focus on building scalable, data-driven systems. Experienced in the full development lifecycle from problem analysis to deployment."
-        data-ar="خريج علوم الحاسب متخصص في الذكاء الاصطناعي وهندسة البرمجيات، مع تركيز على بناء أنظمة قابلة للتوسع تعتمد على البيانات. مُلمٌّ بدورة التطوير الكاملة من تحليل المشكلة إلى النشر.">
-        Computer Science graduate specializing in AI and software engineering, with a focus on building scalable,
-        data-driven systems. Experienced in the full development lifecycle from problem analysis to deployment.
-      </p>
-      <div class="hero-btns">
-        <a href="#projects" class="btn btn-primary" data-en="View Projects" data-ar="اكتشف المشاريع">View Projects</a>
-        <a href="#contact" class="btn btn-outline" data-en="Get In Touch" data-ar="تواصل معي">Get In Touch</a>
-        <a href="Mohammed_Alsharef_CV.pdf" target="_blank" class="btn btn-cv" data-en="View CV"
-          data-ar="عرض السيرة الذاتية">View CV</a>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Mohammed Alsharef — AI Specialist &amp; Software Engineer</title>
+    <meta
+      name="description"
+      content="Explore Mohammed Alsharef’s work in computer vision, genomic surveillance, seasonal forecasting and software engineering."
+    />
+    <meta name="theme-color" content="#faf3e6" />
+    <link rel="icon" href="assets/mark.svg" />
+    <link rel="preload" href="assets/fraunces.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css?v=2" />
+    <script src="script.js?v=2" defer></script>
+  </head>
+  <body>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" /></symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-8-8 8 8 8-8" /></symbol>
+      <symbol id="right" viewBox="0 0 24 24"><path d="M2 12h20m-8-8 8 8-8 8" /></symbol>
+      <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5" /></symbol>
+      <symbol id="world" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <ellipse cx="12" cy="12" rx="4.5" ry="10" />
+        <path d="M2 12h20" />
+      </symbol>
+      <symbol id="pin" viewBox="0 0 24 24">
+        <path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 0 1 16 0Z" />
+        <circle cx="12" cy="10" r="3" />
+      </symbol>
+    </svg>
+    <header>
+      <a class="brand" href="#hero"
+        ><img width="76" height="44" src="assets/mark.svg" alt="Mohammed Alsharef"
+      /></a>
+      <nav id="nav">
+        <a href="#hero" data-ar="الرئيسية">Home</a>
+        <a href="#projects" data-ar="المشاريع">Projects</a>
+        <a href="#experience" data-ar="الخبرات">Experience</a>
+        <a href="#about" data-ar="عنّي">About</a>
+        <a class="mobile" href="#contact" data-ar="تواصل معي">Contact</a>
+      </nav>
+      <div class="actions">
+        <button id="language">
+          <svg><use href="#world" /></svg><span data-ar="English" lang="ar">العربية</span>
+        </button>
+        <a class="talk" href="#contact"
+          ><span data-ar="تواصل معي">Let’s talk</span><svg><use href="#diagonal" /></svg
+        ></a>
+        <button class="mobile" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+          <i></i><i></i>
+        </button>
       </div>
-      <div class="hero-social">
-        <a href="mailto:alsharef372@gmail.com" class="social-link" title="Email" aria-label="Email">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="2" y="4" width="20" height="16" rx="2" />
-            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-          </svg>
-        </a>
-        <a href="https://linkedin.com/in/msalsharef" target="_blank" class="social-link" title="LinkedIn"
-          aria-label="LinkedIn">
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-            <rect x="2" y="9" width="4" height="12" />
-            <circle cx="4" cy="4" r="2" />
-          </svg>
-        </a>
-        <a href="tel:+966531821811" class="social-link" title="Phone" aria-label="Phone">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path
-              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.37a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
-          </svg>
-        </a>
-      </div>
-    </div>
-    <div class="hero-scroll-hint">
-      <div class="scroll-dot"></div>
-    </div>
-  </section>
-
-  <!-- ──────────────────────── ABOUT ──────────────────────── -->
-  <section class="section" id="about">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag" data-en="Who I Am" data-ar="من أنا">Who I Am</span>
-        <h2 class="section-title" data-en="About Me" data-ar="عني">About Me</h2>
-      </div>
-      <div class="about-grid">
-        <div class="about-avatar-wrap">
-          <div class="about-avatar">
-            <span class="avatar-initials">MA</span>
-            <div class="avatar-ring"></div>
-          </div>
-          <div class="about-stats">
-            <div class="stat-card">
-              <span class="stat-num">3.71</span>
-              <span class="stat-label" data-en="GPA / 4.0" data-ar="المعدل / 4.0">GPA / 4.0</span>
-            </div>
-            <div class="stat-card">
-              <span class="stat-num">5+</span>
-              <span class="stat-label" data-en="Projects" data-ar="مشاريع">Projects</span>
-            </div>
-            <div class="stat-card">
-              <span class="stat-num">6mo</span>
-              <span class="stat-label" data-en="Experience" data-ar="خبرة">Experience</span>
-            </div>
-          </div>
+    </header>
+    <main>
+      <section id="hero">
+        <div class="landscape" aria-hidden="true">
+          <img class="active" fetchpriority="high" src="assets/asir.webp" alt="" />
+          <img fetchpriority="low" src="assets/dunes.webp" alt="" />
+          <img fetchpriority="low" src="assets/sea.webp" alt="" />
         </div>
-        <div class="about-text">
-          <p data-en="I'm Mohammed Alsharef, a Computer Science graduate from Umm Al-Qura University, passionate about building intelligent systems that make a real difference. My journey in tech has always been driven by one goal — turning complex problems into clean, impactful solutions. I've had the opportunity to work on projects that went beyond the classroom, from an award-winning AI system for art fraud detection recognized by the National Cybersecurity Authority, to a genomic surveillance platform built in collaboration with King Faisal Specialist Hospital. During my co-op at KnowledgeX, I took that further by building a full AI product from scratch and working directly with clients to bring their ideas to life. I'm someone who's constantly learning, always looking to grow, and genuinely excited about what technology can do when it's built with purpose."
-            data-ar="أنا محمد الشريف، خريج علوم حاسب من جامعة أم القرى، شغفي ببناء أنظمة ذكية تحدث فرقاً حقيقياً. مسيرتي في التقنية دائماً كانت مدفوعة بهدف واحد — تحويل المشكلات المعقدة إلى حلول نظيفة وذات أثر. أتيحت لي الفرصة للعمل على مشاريع تجاوزت حدود القاعة الدراسية، من نظام ذكاء اصطناعي حائز على جوائز للكشف عن تزوير الأعمال الفنية حصل على تقدير من الهيئة العامة للأمن السيبراني، إلى منصة مراقبة جينومية بنيتها بالتعاون مع مستشفى الملك فيصل التخصصي. وخلال تدريبي التعاوني في KnowledgeX، طورت ذلك أكثر ببناء منتج ذكاء اصطناعي كامل من الصفر والعمل مباشرة مع العملاء لتحويل أفكارهم إلى واقع. أنا شخص لا يتوقف عن التعلم، يطمح دائماً للنمو، ومتحمس حقاً لما تستطيع التقنية أن تحققه حين تُبنى بهدف.">
-            I'm Mohammed Alsharef, a Computer Science graduate from Umm Al-Qura University, passionate about building
-            intelligent systems that make a real difference. My journey in tech has always been driven by one goal —
-            turning complex problems into clean, impactful solutions. I've had the opportunity to work on projects that
-            went beyond the classroom, from an award-winning AI system for art fraud detection recognized by the National
-            Cybersecurity Authority, to a genomic surveillance platform built in collaboration with King Faisal Specialist
-            Hospital. During my co-op at KnowledgeX, I took that further by building a full AI product from scratch and
-            working directly with clients to bring their ideas to life. I'm someone who's constantly learning, always
-            looking to grow, and genuinely excited about what technology can do when it's built with purpose.
+        <canvas aria-hidden="true" id="flock"></canvas>
+        <div class="intro">
+          <div class="kicker" data-ar="مرحبًا، أنا">Hello, I’m</div>
+          <h1><span data-ar="محمد">Mohammed</span><br /><span data-ar="الشريف">Alsharef</span><em>.</em></h1>
+          <p class="roles">
+            <span data-ar="أخصائي ذكاء اصطناعي">AI Specialist</span><i></i
+            ><span data-ar="مهندس برمجيات">Software Engineer</span><i></i
+            ><span data-ar="مطوّر منتجات">Product Developer</span>
           </p>
-          <div class="education-card">
-            <div class="edu-icon">🎓</div>
-            <div class="edu-info">
-              <h3 data-en="Bachelor of Computer Science" data-ar="بكالوريوس علوم الحاسب">Bachelor of Computer Science
-              </h3>
-              <p data-en="Umm Al-Qura University · GPA 3.71/4.0 · June 2026"
-                data-ar="جامعة أم القرى · المعدل 3.71/4.0 · يونيو 2026">Umm Al-Qura University · GPA 3.71/4.0 · June
-                2026</p>
+          <div class="buttons">
+            <a class="pill primary" href="#projects"
+              ><span data-ar="استكشف المشاريع">View projects</span><svg><use href="#down" /></svg
+            ></a>
+            <a class="pill" href="Mohammed_Alsharef_CV.pdf?v=a48cf12f" download
+              ><span data-ar="تحميل السيرة">Download CV</span><svg><use href="#download" /></svg
+            ></a>
+          </div>
+        </div>
+        <div class="base">
+          <a class="scroll" href="#projects"
+            ><svg><use href="#down" /></svg><span data-ar="مرّر للاستكشاف">Scroll to explore</span></a
+          >
+          <div class="scenes">
+            <div class="caption" aria-live="polite">
+              <svg><use href="#pin" /></svg><span id="scene">Asir Mountains</span>
+            </div>
+            <div class="arrows" dir="ltr">
+              <button aria-label="Previous landscape" id="prev">
+                <svg class="flip"><use href="#right" /></svg>
+              </button>
+              <button aria-label="Next landscape" id="next">
+                <svg><use href="#right" /></svg>
+              </button>
             </div>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ──────────────────────── EXPERIENCE ──────────────────────── -->
-  <section class="section section-dark" id="experience">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag" data-en="Work History" data-ar="السجل الوظيفي">Work History</span>
-        <h2 class="section-title" data-en="Experience" data-ar="الخبرة">Experience</h2>
-      </div>
-      <div class="timeline">
-        <div class="timeline-item reveal">
-          <div class="timeline-dot"></div>
-          <div class="timeline-card">
-            <div class="timeline-header">
-              <div>
-                <h3 class="job-title" data-en="AI Developer & Software Engineer – Co-op"
-                  data-ar="مطور ذكاء اصطناعي & مهندس برمجيات – تدريب تعاوني">AI Developer & Software Engineer – Co-op
-                </h3>
-                <span class="job-company">KnowledgeX.sa</span>
+      </section>
+      <section id="projects" class="wrap">
+        <h2 data-ar="مشاريع مختارة">Selected projects</h2>
+        <div class="gallery">
+          <article>
+            <button class="project" aria-haspopup="dialog">
+              <span class="print" style="--pos: 0%"></span>
+              <span class="project-title"
+                ><span data-ar="كشف تزوير الأعمال الفنية">Art Fraud Detection</span
+                ><svg><use href="#diagonal" /></svg
+              ></span>
+              <span data-ar="الرؤية الحاسوبية">Computer vision</span>
+            </button>
+            <dialog aria-labelledby="project0">
+              <form method="dialog"><button aria-label="Close">×</button></form>
+              <div class="print" style="--pos: 0%"></div>
+              <div class="copy">
+                <h3 id="project0" data-ar="كشف تزوير الأعمال الفنية">Art Fraud Detection</h3>
+                <strong data-ar="حائز على جوائز من الهيئة الوطنية للأمن السيبراني وإبداع"
+                  >NCA &amp; Ibdaa award winner</strong
+                >
+                <p
+                  data-ar="كيف يمكن للحاسوب اكتشاف لوحة مزوّرة؟ طوّرت نظامًا يعتمد على تعلّم الآلة لرصد التباينات البصرية في الأعمال الفنية التاريخية والمعاصرة. وصمّمت خوارزميات للتحليل الجنائي للصور تكشف التفاصيل التي قد تثير الشك حول أصالة العمل."
+                >
+                  How can a computer spot a forged artwork? I built a machine learning system that looks for
+                  visual inconsistencies in historical and contemporary works. I developed forensic image
+                  analysis algorithms to flag details that can cast doubt on a piece’s authenticity.
+                </p>
               </div>
-              <span class="job-date" data-en="Mar 2025 – Aug 2025" data-ar="مارس 2025 – أغسطس 2025">Mar 2025 – Aug
-                2025</span>
-            </div>
-            <ul class="job-list">
-              <li data-en="Developed an AI-powered idea evaluation system to assess startup potential from pitch decks."
-                data-ar="طوّرت نظام تقييم أفكار مدعوم بالذكاء الاصطناعي لتقييم إمكانات الشركات الناشئة من خلال عروض الأعمال.">
-                Developed an AI-powered idea evaluation system to assess startup potential from pitch decks.</li>
-              <li data-en="Integrated LLMs (OpenAI, Claude) for user input processing and predictive scoring."
-                data-ar="دمجت نماذج اللغة الكبيرة (OpenAI وClaude) لمعالجة مدخلات المستخدم والتسجيل التنبؤي.">Integrated
-                LLMs (OpenAI, Claude) for user input processing and predictive scoring.</li>
-              <li data-en="Collaborated in Agile teams to translate business requirements into software features."
-                data-ar="تعاونت ضمن فرق Agile لترجمة متطلبات الأعمال إلى ميزات برمجية.">Collaborated in Agile teams to
-                translate business requirements into software features.</li>
-              <li
-                data-en="Engaged directly with clients and stakeholders to align technical solutions with business goals."
-                data-ar="تواصلت مباشرة مع العملاء وأصحاب المصلحة لمواءمة الحلول التقنية مع أهداف العمل.">Engaged
-                directly with clients and stakeholders to align technical solutions with business goals.</li>
+            </dialog>
+          </article>
+          <article>
+            <button class="project" aria-haspopup="dialog">
+              <span class="print" style="--pos: 50%"></span>
+              <span class="project-title"
+                ><span data-ar="راصد">RASID</span><svg><use href="#diagonal" /></svg
+              ></span>
+              <span data-ar="الرصد الجينومي">Genomic surveillance</span>
+            </button>
+            <dialog aria-labelledby="project1">
+              <form method="dialog"><button aria-label="Close">×</button></form>
+              <div class="print" style="--pos: 50%"></div>
+              <div class="copy">
+                <h3 id="project1" data-ar="راصد">RASID</h3>
+                <strong data-ar="بالتعاون مع مستشفى الملك فيصل التخصصي ومركز الأبحاث"
+                  >In collaboration with KFSH&amp;RC</strong
+                >
+                <p
+                  data-ar="بنيت منصة لتتبّع انتشار الفيروسات باستخدام البيانات الجينومية من NCBI. حسّنت معالجة تسلسلات الحمض النووي في ملفات FASTA ليتمكّن الباحثون من متابعة تفشّي الفيروسات لحظيًا على خرائط حرارية تفاعلية."
+                >
+                  I built a platform that maps viral spread using genomic data from NCBI. I optimized the
+                  processing of DNA sequences in FASTA files so researchers could follow outbreaks on
+                  interactive heatmaps in real time.
+                </p>
+              </div>
+            </dialog>
+          </article>
+          <article>
+            <button class="project" aria-haspopup="dialog">
+              <span class="print" style="--pos: 100%"></span>
+              <span class="project-title"
+                ><span data-ar="موسم">MAWSEM</span><svg><use href="#diagonal" /></svg
+              ></span>
+              <span data-ar="التنبؤ بالطلب">Demand forecasting</span>
+            </button>
+            <dialog aria-labelledby="project2">
+              <form method="dialog"><button aria-label="Close">×</button></form>
+              <div class="print" style="--pos: 100%"></div>
+              <div class="copy">
+                <h3 id="project2" data-ar="موسم">MAWSEM</h3>
+                <strong data-ar="مشروع التخرّج · جامعة أم القرى"
+                  >Graduation project · Umm Al-Qura University</strong
+                >
+                <p
+                  data-ar="كم تحتاج المنشأة من المخزون قبل ذروة الموسم؟ قدت تطوير الذكاء الاصطناعي في «موسم»، وطوّرت نظامًا لأتمتة جمع البيانات وبناء النماذج التنبؤية. تعرض لوحة معلومات لحظية توقعات الطلب لمساعدة المنشآت على التخطيط للمخزون وتقليل الفائض."
+                >
+                  How much stock should a business order before a seasonal peak? I led AI development for
+                  MAWSEM, automating data collection and predictive modeling. A live dashboard shows demand
+                  forecasts so businesses can plan inventory and reduce excess stock.
+                </p>
+              </div>
+            </dialog>
+          </article>
+        </div>
+      </section>
+      <section id="experience" class="wrap split">
+        <h2 data-ar="الخبرات">Experience</h2>
+        <div>
+          <details open>
+            <summary>
+              <small data-ar="ديسمبر ٢٠٢٦ – الآن">Dec 2026 – Present</small
+              ><span data-ar="أخصائي دعم فني">Technical Support Specialist</span
+              ><b data-ar="شركة الخليج للحاسبات والنظم الإلكترونية"
+                >Al-Khaleej Computers &amp; Electronic Systems</b
+              >
+            </summary>
+            <p
+              data-ar="أعالج مشكلات الأجهزة والبرمجيات والشبكات، وأتابع البلاغات حتى حلّها وأصعّد الحالات المعقّدة. وأجهّز الأجهزة والتطبيقات وأرشد المستخدمين إلى طريقة استخدامها."
+            >
+              I troubleshoot hardware, software and network issues, follow tickets through to resolution and
+              escalate complex cases. I also configure devices and applications and guide people through using
+              them.
+            </p>
+          </details>
+          <details>
+            <summary>
+              <small data-ar="أغسطس – ديسمبر ٢٠٢٦">Aug – Dec 2026</small
+              ><span data-ar="أخصائي دعم فني · تمهير">Technical Support Specialist · Tamheer</span
+              ><b data-ar="شركة الخليج للحاسبات والنظم الإلكترونية"
+                >Al-Khaleej Computers &amp; Electronic Systems</b
+              >
+            </summary>
+            <p
+              data-ar="تدرّبت أربعة أشهر في مجال الدعم الفني ضمن برنامج تمهير، ثم واصلت العمل مع الفريق بصفتي أخصائي دعم فني."
+            >
+              I spent four months training in technical support through the Tamheer program before continuing
+              with the team as a specialist.
+            </p>
+          </details>
+          <details>
+            <summary>
+              <small data-ar="مارس – أغسطس ٢٠٢٥">Mar – Aug 2025</small
+              ><span data-ar="أخصائي ذكاء اصطناعي ومطوّر منتجات">AI Specialist &amp; Product Developer</span
+              ><b data-ar="KnowledgeX.sa · تدريب تعاوني">KnowledgeX.sa · Co-op</b>
+            </summary>
+            <p
+              data-ar="بنيت أداة تطرح أسئلة موجّهة على روّاد الأعمال لتقييم جدوى أفكارهم في السوق باستخدام نماذج تنبؤية. وعملت مع العملاء وفرق التطوير لتحويل متطلبات الأعمال إلى خصائص برمجية."
+            >
+              I built a tool that guides founders through questions about their ideas and scores market
+              viability. I worked with clients and Agile teams to turn business requirements into software
+              features.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section class="wrap split" id="about">
+        <h2 data-ar="عنّي">About me</h2>
+        <div>
+          <p
+            class="bio"
+            data-ar="أنا محمد الشريف، خريج علوم الحاسب. أبني منتجات برمجية تعتمد على البيانات، من فهم المشكلة مع المستخدمين إلى تطوير النموذج وإطلاق المنتج."
+          >
+            I’m Mohammed Alsharef, a computer science graduate. I build software around data, from the first
+            conversation with users to training a model and shipping the product.
+          </p>
+          <h3 data-ar="التعليم">Education</h3>
+          <p data-ar="بكالوريوس علوم الحاسب · جامعة أم القرى">
+            BSc in Computer Science · Umm Al-Qura University
+          </p>
+          <p data-ar="يونيو ٢٠٢٦ · المعدل ٣٫٧١ من ٤">June 2026 · GPA 3.71 / 4.00</p>
+          <details id="skills">
+            <summary data-ar="المهارات">Skills</summary>
+            <p dir="ltr">Python · Java · SQL · Swift · HTML · CSS</p>
+            <p data-ar="تعلّم الآلة، النمذجة التنبؤية، استخلاص البيانات، الرؤية الحاسوبية">
+              Machine learning, predictive modeling, data scraping, computer vision
+            </p>
+            <p
+              data-ar="تحويل الأبحاث إلى منتجات، التواصل مع أصحاب المصلحة، حل المشكلات، التعاون بين التخصصات"
+            >
+              Turning research into products, stakeholder communication, problem-solving, cross-functional
+              collaboration
+            </p>
+          </details>
+          <details id="certifications">
+            <summary data-ar="الشهادات والاختبارات">Certifications &amp; tests</summary>
+            <ul>
+              <li>AWS Certified AI Practitioner</li>
+              <li data-ar="مفاهيم الذكاء الاصطناعي وتطبيقاته المتقدمة · سدايا">
+                Artificial Intelligence Concepts &amp; Advanced Applications · SDAIA
+              </li>
+              <li>
+                <a
+                  href="https://vwe.misk.org.sa/courses/verify?serial=VC-ZLG5P476"
+                  data-ar="تجربة العمل الافتراضي في تحليل البيانات · stc وأكاديمية مسك ↗"
+                  >Data Analysis Virtual Experience · STC &amp; Misk Academy ↗</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://skills.yourlearning.ibm.com/certificate/share/6944725675ewogICJsZWFybmVyQ05VTSIgOiAiNzY1NDgyMFJFRyIsCiAgIm9iamVjdFR5cGUiIDogIkFDVElWSVRZIiwKICAib2JqZWN0SWQiIDogIkFMTS1DT1VSU0VfNDA1OTcyNSIKfQ4427e0bac0-10"
+                  data-ar="تعزيز تحليل البيانات بالذكاء الاصطناعي التوليدي · IBM ↗"
+                  >Supercharge Your Data Analytics with Generative AI · IBM ↗</a
+                >
+              </li>
+              <li data-ar="اختبار كفايات اللغة الإنجليزية STEP · ٨٠ من ١٠٠">
+                STEP English Proficiency Test · 80/100
+              </li>
             </ul>
-          </div>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer id="contact">
+      <div class="wrap">
+        <h2 data-ar="لنتواصل">Let’s talk</h2>
+        <a class="email" href="mailto:alsharef372@gmail.com"
+          >alsharef372@gmail.com <svg><use href="#diagonal" /></svg
+        ></a>
+        <div class="links">
+          <a href="tel:+966531821811" dir="ltr">+966 53 182 1811</a>
+          <a href="https://linkedin.com/in/msalsharef">LinkedIn ↗</a>
+          <a href="https://github.com/mki7r">GitHub ↗</a>
+          <a href="Mohammed_Alsharef_CV.pdf?v=a48cf12f" target="_blank" rel="noopener" data-ar="عرض السيرة ↗"
+            >View CV ↗</a
+          >
+          <a href="#hero" data-ar="للأعلى ↑">Back to top ↑</a>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- ──────────────────────── PROJECTS ──────────────────────── -->
-  <section class="section" id="projects">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag" data-en="What I've Built" data-ar="ما بنيته">What I've Built</span>
-        <h2 class="section-title" data-en="Projects" data-ar="المشاريع">Projects</h2>
-      </div>
-      <div class="projects-grid">
-
-        <div class="project-card reveal" id="proj-artfraud">
-          <div class="project-glow"></div>
-          <div class="project-top">
-            <div class="project-emoji">🎨</div>
-            <div class="project-badges">
-              <span class="badge badge-award" data-en="NCA Award" data-ar="جائزة NCA">NCA Award</span>
-              <span class="badge badge-award" data-en="Ibdaa Award" data-ar="جائزة إبداع">Ibdaa Award</span>
-            </div>
-          </div>
-          <h3 data-en="Art Fraud Detection" data-ar="كشف تزوير الأعمال الفنية">Art Fraud Detection</h3>
-          <p data-en="ML system to detect counterfeit artworks using forensic algorithms and computer vision. Awarded by NCA and Ibdaa."
-            data-ar="نظام تعلم آلي للكشف عن الأعمال الفنية المزيفة باستخدام خوارزميات الطب الشرعي ورؤية الحاسب. حائز على جائزتي NCA وإبداع.">
-            ML system to detect counterfeit artworks using forensic algorithms and computer vision. Awarded by NCA and
-            Ibdaa.
-          </p>
-          <div class="project-tags">
-            <span>Python</span><span>Computer Vision</span><span>ML</span>
-          </div>
-        </div>
-
-        <div class="project-card reveal" id="proj-rasid">
-          <div class="project-glow"></div>
-          <div class="project-top">
-            <div class="project-emoji">🧬</div>
-            <div class="project-badges">
-              <span class="badge badge-org">KFSH&amp;RC</span>
-            </div>
-          </div>
-          <h3 data-en="RASID Platform" data-ar="منصة رصد">RASID Platform</h3>
-          <p data-en="Genomic surveillance platform integrating NCBI genomic data with interactive heatmaps; optimized DNA sequence (.fasta) pipelines."
-            data-ar="منصة مراقبة جينومية تدمج بيانات NCBI الجينومية مع خرائط حرارية تفاعلية؛ محسّن لخطوط أنابيب تسلسلات DNA (.fasta).">
-            Genomic surveillance platform integrating NCBI genomic data with interactive heatmaps; optimized DNA
-            sequence (.fasta) pipelines.
-          </p>
-          <div class="project-tags">
-            <span>Python</span><span>Bioinformatics</span><span>Data Viz</span>
-          </div>
-        </div>
-
-        <div class="project-card reveal" id="proj-mawsem">
-          <div class="project-glow"></div>
-          <div class="project-top">
-            <div class="project-emoji">📈</div>
-            <div class="project-badges">
-              <span class="badge badge-grad" data-en="Graduation Project" data-ar="مشروع التخرج">Graduation
-                Project</span>
-            </div>
-          </div>
-          <h3 data-en="MAWSEM" data-ar="موسم">MAWSEM</h3>
-          <p data-en="AI-powered seasonal demand forecasting system to optimize inventory through automated data scraping and predictive modeling."
-            data-ar="نظام تنبؤ بالطلب الموسمي مدعوم بالذكاء الاصطناعي لتحسين المخزون من خلال جمع البيانات الآلي والنمذجة التنبؤية.">
-            AI-powered seasonal demand forecasting system to optimize inventory through automated data scraping and
-            predictive modeling.
-          </p>
-          <div class="project-tags">
-            <span>Python</span><span>Forecasting</span><span>Data Scraping</span>
-          </div>
-        </div>
-
-        <div class="project-card reveal" id="proj-bayan">
-          <div class="project-glow"></div>
-          <div class="project-top">
-            <div class="project-emoji">🕌</div>
-            <div class="project-badges">
-              <span class="badge badge-org">RAG · NLP</span>
-            </div>
-          </div>
-          <h3 data-en="BAYAN" data-ar="بيان">BAYAN</h3>
-          <p data-en="Arabic RAG assistant that answers religious questions from Ibn Baz's official website with source links. Uses hybrid search over structured fatwas (question, answer, evidence) to deliver neutral, Mathhab-consistent responses — preventing speculation and preserving wording integrity."
-            data-ar="مساعد عربي قائم على RAG يجيب على الأسئلة الدينية من موقع ابن باز الرسمي مع إظهار روابط المصادر. يستخدم البحث الهجين على الفتاوى المهيكلة لتقديم إجابات محايدة وموثوقة تحترس من الاجتهاد وتحافظ على سلامة النص.">
-            Arabic RAG assistant that answers religious questions from Ibn Baz's official website with source links.
-            Uses hybrid search over structured fatwas (question, answer, evidence) to deliver neutral,
-            Mathhab-consistent responses — preventing speculation and preserving wording integrity.
-          </p>
-          <div class="project-tags">
-            <span>Python</span><span>RAG</span><span>Arabic NLP</span><span>LLMs</span>
-          </div>
-        </div>
-
-        <div class="project-card reveal" id="proj-fitness">
-          <div class="project-glow"></div>
-          <div class="project-top">
-            <div class="project-emoji">💪</div>
-            <div class="project-badges">
-              <span class="badge badge-grad" data-en="Web App" data-ar="تطبيق ويب">Web App</span>
-            </div>
-          </div>
-          <h3 data-en="Health &amp; Fitness App" data-ar="تطبيق الصحة واللياقة">Health &amp; Fitness App</h3>
-          <p data-en="Full-featured web app covering meal planning with calorie-based suggestions, gym workout scheduling, and a calorie calculator using the Harris-Benedict Equation. Includes health assessments and healthy-fact notifications."
-            data-ar="تطبيق ويب متكامل يشمل تخطيط الوجبات بناءً على السعرات الحرارية، وجدولة تمارين الجيم، وحاسبة السعرات باستخدام معادلة هاريس-بنديكت. يتضمن تقييمات صحية وإشعارات بحقائق غذائية.">
-            Full-featured web app covering meal planning with calorie-based suggestions, gym workout scheduling, and a
-            calorie calculator using the Harris-Benedict Equation. Includes health assessments and healthy-fact
-            notifications.
-          </p>
-          <div class="project-tags">
-            <span>Web</span><span>Health</span><span>Nutrition API</span><span>JavaScript</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ──────────────────────── CERTIFICATIONS ──────────────────────── -->
-  <section class="section section-dark" id="certifications">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag" data-en="Credentials" data-ar="الاعتمادات">Credentials</span>
-        <h2 class="section-title" data-en="Certifications" data-ar="الشهادات">Certifications</h2>
-      </div>
-      <div class="certs-stack">
-
-        <div class="cert-card reveal">
-          <div class="cert-card-icon">📝</div>
-          <div class="cert-card-body">
-            <span class="cert-card-name" data-en="STEP English Proficiency Test"
-              data-ar="اختبار ستيب للغة الإنجليزية">STEP English Proficiency Test</span>
-            <span class="cert-card-issuer" data-en="Score: 80 / 100" data-ar="الدرجة: 80 / 100">Score: 80 / 100</span>
-          </div>
-        </div>
-
-        <div class="cert-card reveal">
-          <div class="cert-card-icon">🤖</div>
-          <div class="cert-card-body">
-            <span class="cert-card-name" data-en="AI Concepts &amp; Advanced Applications"
-              data-ar="مفاهيم الذكاء الاصطناعي والتطبيقات المتقدمة">AI Concepts &amp; Advanced Applications</span>
-            <span class="cert-card-issuer">SDAIA</span>
-          </div>
-        </div>
-
-        <div class="cert-card reveal">
-          <div class="cert-card-icon">📊</div>
-          <div class="cert-card-body">
-            <span class="cert-card-name" data-en="Data Analysis Virtual Experience"
-              data-ar="تجربة تحليل البيانات الافتراضية">Data Analysis Virtual Experience</span>
-            <span class="cert-card-issuer">stc &amp; Misk Academy</span>
-          </div>
-          <a href="https://vwe.misk.org.sa/courses/verify?serial=VC-ZLG5P476" target="_blank" class="cert-card-link"
-            data-en="Verify ↗" data-ar="تحقق ↗">Verify ↗</a>
-        </div>
-
-        <div class="cert-card reveal">
-          <div class="cert-card-icon">🧠</div>
-          <div class="cert-card-body">
-            <span class="cert-card-name" data-en="Generative AI for Data Analytics"
-              data-ar="الذكاء الاصطناعي التوليدي لتحليل البيانات">Generative AI for Data Analytics</span>
-            <span class="cert-card-issuer">IBM</span>
-          </div>
-          <a href="https://skills.yourlearning.ibm.com/certificate/share/6944725675ewogICJsZWFybmVyQ05VTSIgOiAiNzY1NDgyMFJFRyIsCiAgIm9iamVjdFR5cGUiIDogIkFDVElWSVRZIiwKICAib2JqZWN0SWQiIDogIkFMTS1DT1VSU0VfNDA1OTcyNSIKfQ4427e0bac0-10"
-            target="_blank" class="cert-card-link" data-en="Verify ↗" data-ar="تحقق ↗">Verify ↗</a>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ──────────────────────── SKILLS ──────────────────────── -->
-  <section class="section" id="skills">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag" data-en="What I Know" data-ar="ما أعرفه">What I Know</span>
-        <h2 class="section-title" data-en="Skills" data-ar="المهارات">Skills</h2>
-      </div>
-      <div class="skills-grid">
-        <div class="skill-group reveal">
-          <h3 class="skill-group-title">
-            <span class="skill-icon">💻</span>
-            <span data-en="Programming" data-ar="البرمجة">Programming</span>
-          </h3>
-          <div class="skill-pills">
-            <span class="pill">Python</span>
-            <span class="pill">Java</span>
-            <span class="pill">SQL</span>
-            <span class="pill">Swift</span>
-            <span class="pill">HTML/CSS</span>
-          </div>
-        </div>
-        <div class="skill-group reveal">
-          <h3 class="skill-group-title">
-            <span class="skill-icon">🤖</span>
-            <span data-en="AI &amp; Data" data-ar="الذكاء الاصطناعي والبيانات">AI &amp; Data</span>
-          </h3>
-          <div class="skill-pills">
-            <span class="pill">Machine Learning</span>
-            <span class="pill">Computer Vision</span>
-            <span class="pill">LLMs (OpenAI, Claude)</span>
-            <span class="pill">Predictive Modeling</span>
-            <span class="pill">Data Scraping</span>
-          </div>
-        </div>
-        <div class="skill-group reveal">
-          <h3 class="skill-group-title">
-            <span class="skill-icon">🤝</span>
-            <span data-en="Soft Skills" data-ar="المهارات الشخصية">Soft Skills</span>
-          </h3>
-          <div class="skill-pills">
-            <span class="pill" data-en="Research-to-Product" data-ar="من البحث للمنتج">Research-to-Product</span>
-            <span class="pill" data-en="Stakeholder Comm." data-ar="التواصل مع أصحاب المصلحة">Stakeholder Comm.</span>
-            <span class="pill" data-en="Problem-Solving" data-ar="حل المشكلات">Problem-Solving</span>
-            <span class="pill" data-en="Agile Teamwork" data-ar="العمل الرشيق">Agile Teamwork</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ──────────────────────── CONTACT ──────────────────────── -->
-  <section class="section" id="contact">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag" data-en="Reach Out" data-ar="تواصل">Reach Out</span>
-        <h2 class="section-title" data-en="Let's Connect" data-ar="لنتواصل">Let's Connect</h2>
-        <p class="section-subtitle"
-          data-en="I'm open to new opportunities, collaborations, and interesting conversations."
-          data-ar="أنا منفتح على الفرص الجديدة والتعاونات والمحادثات الشيقة.">
-          I'm open to new opportunities, collaborations, and interesting conversations.
-        </p>
-      </div>
-      <div class="contact-cards">
-        <a href="mailto:alsharef372@gmail.com" class="contact-card reveal" id="contact-email">
-          <div class="contact-icon-wrap">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="2" y="4" width="20" height="16" rx="2" />
-              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-            </svg>
-          </div>
-          <div>
-            <h3 data-en="Email" data-ar="البريد الإلكتروني">Email</h3>
-            <p>alsharef372@gmail.com</p>
-          </div>
-        </a>
-        <a href="https://linkedin.com/in/msalsharef" target="_blank" class="contact-card reveal" id="contact-linkedin">
-          <div class="contact-icon-wrap">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-              <rect x="2" y="9" width="4" height="12" />
-              <circle cx="4" cy="4" r="2" />
-            </svg>
-          </div>
-          <div>
-            <h3>LinkedIn</h3>
-            <p>linkedin.com/in/msalsharef</p>
-          </div>
-        </a>
-        <a href="tel:+966531821811" class="contact-card reveal" id="contact-phone">
-          <div class="contact-icon-wrap">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path
-                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.37a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
-            </svg>
-          </div>
-          <div>
-            <h3 data-en="Phone" data-ar="الهاتف">Phone</h3>
-            <p>+966 53 182 1811</p>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ──────────────────────── FOOTER ──────────────────────── -->
-  <footer class="footer">
-    <p data-en="© 2025 Mohammed Alsharef · Built with passion" data-ar="© 2025 محمد الشريف · صُنع بشغف">© 2025 Mohammed
-      Alsharef · Built with passion</p>
-  </footer>
-
-  <script src="script.js"></script>
-</body>
-
+    </footer>
+  </body>
 </html>
